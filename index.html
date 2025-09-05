@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Engagement Manual - Arlington Public Schools</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.5em;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        .nav {
+            background-color: #f8f9fa;
+            padding: 20px 40px;
+            border-bottom: 3px solid #ffd700;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .nav a {
+            color: #1e3c72;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            background-color: #1e3c72;
+            color: white;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 60px 40px;
+            scroll-margin-top: 80px;
+        }
+
+        .section:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .section h2 {
+            color: #1e3c72;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section h2::before {
+            content: '';
+            width: 50px;
+            height: 50px;
+            background-color: #ffd700;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Welcome Section */
+        .welcome-box {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #ffd700;
+            margin-bottom: 30px;
+        }
+
+        .welcome-box h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .info-card h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        /* Program Timeline */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+            margin: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 3px;
+            height: 100%;
+            background: #ffd700;
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 45%;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            width: 20px;
+            height: 20px;
+            background: #1e3c72;
+            border-radius: 50%;
+            border: 3px solid #ffd700;
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            right: -60px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            left: -60px;
+        }
+
+        /* Steps */
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #ffd700;
+            color: #1e3c72;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 40px;
+        }
+
+        .contact-section h2 {
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .contact-section h2::before {
+            background-color: white;
+        }
+
+        .contact-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            display: inline-block;
+        }
+
+        .contact-info {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ffd700;
+            color: #1e3c72;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        /* Career Pathways */
+        .pathways-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .pathway-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .pathway-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .pathway-card h4 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .pathway-card p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Engagement Levels */
+        .engagement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .engagement-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .engagement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .engagement-header {
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .level-1 { background: linear-gradient(135deg, #56ab2f, #a8e063); }
+        .level-2 { background: linear-gradient(135deg, #f2994a, #f2c94c); }
+        .level-3 { background: linear-gradient(135deg, #eb3349, #f45c43); }
+
+        .engagement-content {
+            padding: 25px;
+        }
+
+        .engagement-content h4 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .engagement-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .engagement-content li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .engagement-content li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 85%;
+                left: 15% !important;
+            }
+            
+            .timeline-item::before {
+                left: -45px !important;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .nav {
+                display: none;
+            }
+            
+            .section {
+                page-break-after: always;
+            }
+        }
+    </style>
+    <script>
+        // Smooth scrolling for navigation links
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('.nav a');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Partner Engagement Manual</h1>
+            <p class="subtitle">Arlington Public Schools Work-Based Learning Program</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <ul>
+                <li><a href="#welcome">Welcome</a></li>
+                <li><a href="#about">About WBL</a></li>
+                <li><a href="#expectations">Expectations</a></li>
+                <li><a href="#start">Get Started</a></li>
+                <li><a href="#agreement">Work Study Agreement</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#appendix">Appendix</a></li>
+            </ul>
+        </nav>
+
+        <!-- Welcome Section -->
+        <section id="welcome" class="section">
+            <h2>Welcome to Our Partnership</h2>
+            <div class="welcome-box">
+                <h3>Dear Business Partner,</h3>
+                <p>Thank you for your interest in supporting Arlington Public Schools' Work-Based Learning Program. Your partnership is vital in preparing our students for successful careers and providing them with real-world experiences that complement their classroom learning.</p>
+                <p>This manual will guide you through the various ways you can engage with our students, from brief one-hour commitments to comprehensive internship programs. Every level of involvement makes a meaningful difference in a student's educational journey.</p>
+                <p>We look forward to building a lasting partnership that benefits both your organization and our students.</p>
+                <p><strong>Pam Nagurka</strong><br>
+                Partnership Coordinator for Work-Based Learning<br>
+                Arlington Public Schools</p>
+            </div>
+        </section>
+
+        <!-- About WBL Section -->
+        <section id="about" class="section">
+            <h2>About Work-Based Learning</h2>
+            <div class="info-card">
+                <h3>What is High-Quality Work-Based Learning (HQWBL)?</h3>
+                <p>High-Quality Work-Based Learning includes school-coordinated experiences that are:</p>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>✓ Related to students' career goals and/or interests</li>
+                    <li>✓ Integrated with classroom instruction</li>
+                    <li>✓ Performed in partnership with local businesses and organizations</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Why Partner with Arlington Public Schools?</h3>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li><strong>📈 Enhance Productivity:</strong> Assign entry-level tasks to students, interns, apprentices</li>
+                    <li><strong>🌟 Leadership Opportunities for Staff:</strong> Consult, advise, and provide feedback to students</li>
+                    <li><strong>🚀 Establish a Pipeline:</strong> Develop the future talent pool within your industry</li>
+                    <li><strong>🏘️ Community Investment:</strong> Increase community visibility</li>
+                    <li><strong>💡 Cross-Generational Perspectives:</strong> Gain innovative ideas and energy from motivated students</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Expectations Section -->
+        <section id="expectations" class="section">
+            <h2>Expectations</h2>
+            
+            <div class="info-card" style="background: linear-gradient(to right, #e8f5e9, #c8e6c9); margin-bottom: 30px;">
+                <h3 style="color: #2e7d32;">Understanding Your Role as a Mentor</h3>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>🎯 <strong>You're a Career Guide</strong>: Students see you as a window into the professional world - be prepared to share both successes and challenges</li>
+                    <li>⏳ <strong>Patience is Essential</strong>: Remember these are teenagers still developing professional skills and workplace awareness</li>
+                    <li>📚 <strong>Be a Teaching Professional</strong>: Every interaction is a learning opportunity - explain the "why" behind tasks and decisions</li>
+                </ul>
+            </div>
+
+            <div class="engagement-grid" style="margin-bottom: 40px;">
+                <div class="info-card">
+                    <h3 style="color: #1e3c72;">Creating a Structured Learning Environment</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 10px;">📋 <strong>Clear Onboarding Process</strong><br>Have a first-day plan that includes workspace setup, introductions, and clear expectations</li>
+                        <li style="margin-bottom: 10px;">🎯 <strong>Defined Learning Objectives</strong><br>Work with APS to establish specific skills and competencies the student should develop</li>
+                        <li style="margin-bottom: 10px;">💬 <strong>Regular Check-ins</strong><br>Schedule weekly feedback sessions to discuss progress, challenges, and goals</li>
+                        <li>📈 <strong>Progressive Responsibility</strong><br>Start with observation, move to assisted tasks, then supervised independent work</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3 style="color: #1e3c72;">Essential Partner Capabilities</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 10px;">👥 <strong>Dedicated Supervisor</strong><br>Assign a primary mentor who has time and patience for teaching</li>
+                        <li style="margin-bottom: 10px;">🛡️ <strong>Safe Environment</strong><br>Ensure all safety protocols are age-appropriate and clearly communicated</li>
+                        <li style="margin-bottom: 10px;">💼 <strong>Meaningful Work</strong><br>Prepare real tasks that contribute to your organization while building student skills</li>
+                        <li>🤝 <strong>Professional Boundaries</strong><br>Understand appropriate mentor-student relationships and communication</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="background: linear-gradient(to right, #fff3e0, #ffe0b2); margin-bottom: 30px;">
+                <h3 style="color: #e65100;">What to Expect from Students</h3>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>🌟 <strong>Eager to Learn</strong>: Students bring fresh perspectives and genuine enthusiasm for discovering your industry</li>
+                    <li>💡 <strong>Digital Natives</strong>: Many students possess strong technology skills and can offer innovative solutions to challenges</li>
+                    <li>🎯 <strong>Goal-Oriented</strong>: Students are motivated to build real-world skills and make meaningful contributions to your organization</li>
+                    <li>📚 <strong>Academically Prepared</strong>: Students have completed relevant coursework and are ready to apply their knowledge</li>
+                    <li>🤝 <strong>Professional Growth</strong>: While developing workplace norms, students are committed to meeting your expectations</li>
+                </ul>
+            </div>
+
+            <div class="engagement-grid" style="margin-bottom: 40px;">
+                <div class="info-card">
+                    <h3 style="color: #1e3c72;">Communication & Feedback</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 10px;">🌱 <strong>Constructive Approach</strong><br>Frame feedback as growth opportunities, not criticism</li>
+                        <li style="margin-bottom: 10px;">📝 <strong>Document Progress</strong><br>Keep notes on student development for APS evaluations</li>
+                        <li style="margin-bottom: 10px;">📞 <strong>Open Communication</strong><br>Maintain regular contact with APS coordinator about any concerns</li>
+                        <li>🎉 <strong>Celebrate Successes</strong><br>Recognize improvement and achievements, no matter how small</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3 style="color: #1e3c72;">Preparing Your Team</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 10px;">👥 <strong>Staff Buy-in</strong><br>Ensure your team understands the program's value and their role in student success</li>
+                        <li style="margin-bottom: 10px;">🎓 <strong>Mentorship Training</strong><br>Provide guidance to employees who will interact with students</li>
+                        <li style="margin-bottom: 10px;">🌍 <strong>Cultural Sensitivity</strong><br>Be aware of diverse backgrounds and learning styles</li>
+                        <li>👦 <strong>Age-Appropriate Interactions</strong><br>Remember these are minors requiring appropriate supervision</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="background: linear-gradient(to right, #e3f2fd, #bbdefb);">
+                <h3 style="color: #1565c0;">Building Future Professionals</h3>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>🤝 <strong>Network Introduction</strong>: Include students in appropriate professional meetings or events</li>
+                    <li>🗺️ <strong>Career Pathway Discussions</strong>: Share various career options within your industry</li>
+                    <li>💡 <strong>Professional Development</strong>: Teach soft skills like communication, time management, and workplace etiquette</li>
+                    <li>📋 <strong>Reference Building</strong>: Help students understand how to build professional references and relationships</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Work Study Agreement Overview Section -->
+        <section id="agreement" class="section">
+            <h2>Work Study Agreement Overview</h2>
+            
+            <div class="info-card" style="background: linear-gradient(to right, #e1f5fe, #b3e5fc); margin-bottom: 30px;">
+                <h3 style="color: #01579b;">Formalizing Our Partnership</h3>
+                <p style="font-size: 1.1em; margin-bottom: 20px;">The Work Study Agreement is a formal document that establishes the partnership between Arlington Public Schools, your organization, and the student. This agreement ensures all parties understand their roles, responsibilities, and commitments.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 3em; color: #01579b;">📋</div>
+                        <h4>Clear Expectations</h4>
+                        <p>Defines roles for all parties</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3em; color: #01579b;">🛡️</div>
+                        <h4>Legal Protection</h4>
+                        <p>Addresses liability and insurance</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3em; color: #01579b;">📊</div>
+                        <h4>Student Success</h4>
+                        <p>Outlines evaluation process</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="engagement-grid" style="margin-bottom: 30px;">
+                <div class="info-card">
+                    <h3 style="color: #1e3c72;">Key Agreement Components</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 10px;">✅ <strong>Student Information & Duration</strong><br>Basic details and program timeline</li>
+                        <li style="margin-bottom: 10px;">✅ <strong>Site Information</strong><br>Organization details and supervisor contact</li>
+                        <li style="margin-bottom: 10px;">✅ <strong>Defined Obligations</strong><br>Clear responsibilities for students, organizations, and APS</li>
+                        <li>✅ <strong>Legal Compliance</strong><br>Insurance requirements and liability provisions</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3 style="color: #1e3c72;">Your Commitments Include</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 10px;">📝 <strong>Work Plan Development</strong><br>Collaborate on individualized student goals</li>
+                        <li style="margin-bottom: 10px;">👥 <strong>Designated Supervision</strong><br>Provide qualified mentor oversight</li>
+                        <li style="margin-bottom: 10px;">📊 <strong>Regular Assessment</strong><br>Evaluate student progress each term</li>
+                        <li>🏢 <strong>Compliance & Safety</strong><br>Maintain appropriate insurance and safe environment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="background: #fffde7; border-left: 5px solid #fbc02d;">
+                <h3 style="color: #f57f17;">Important Notes</h3>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>⚖️ <strong>Workers' Compensation</strong>: Virginia law requires sites to include students for workers' compensation coverage</li>
+                    <li>📜 <strong>Background Checks</strong>: Organizations must ensure staff compliance with Virginia Code requirements</li>
+                    <li>🔒 <strong>Student Privacy</strong>: All parties must comply with FERPA and maintain student confidentiality</li>
+                    <li>📅 <strong>Agreement Duration</strong>: Typically covers one term/semester with 30-day termination notice provision</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <p style="font-size: 1.2em; color: #1e3c72; font-weight: bold;">
+                    The complete Work Study Agreement template is available in the Appendix
+                </p>
+                <a href="#appendix-agreement" class="cta-button" style="background: #1e3c72; color: white; text-decoration: none; display: inline-block; margin-top: 20px;">View Full Agreement Template</a>
+            </div>
+        </section>
+
+        <!-- Getting Started -->
+        <section id="start" class="section">
+            <h2>Getting Started</h2>
+            
+            <div class="info-card" style="background: linear-gradient(to right, #e3f2fd, #bbdefb); margin-bottom: 40px;">
+                <h3 style="text-align: center; margin-bottom: 25px;">Is Work-Based Learning Right for Your Organization?</h3>
+                <div style="font-size: 1.1em;">
+                    <p style="margin-bottom: 15px;">Consider these questions:</p>
+                    <ol style="line-height: 2;">
+                        <li>Are employees spending time doing tasks when their time could be better spent?</li>
+                        <li>Are there tasks that you want to do but never have the time to do?</li>
+                        <li>Do you struggle to find and retain entry-level staff?</li>
+                        <li>Is your pipeline of talent at risk?</li>
+                        <li>Are there programs or events throughout the year that need support?</li>
+                        <li>Ready to develop leadership within your team by facilitating talent growth?</li>
+                    </ol>
+                    <p style="text-align: center; margin-top: 25px; font-size: 1.2em; color: #1e3c72; font-weight: bold;">
+                        If you answered "yes" to 3 or more of these questions, work-based learning is right for you!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <h2>Ready to Make a Difference?</h2>
+            <div class="contact-box">
+                <p class="contact-info"><strong>Pamela Nagurka</strong></p>
+                <p class="contact-info">Partnership Coordinator for Work-Based Learning</p>
+                <p class="contact-info">📧 pamela.nagurka@apsva.us</p>
+                <a href="https://forms.office.com/r/huhJzsWNaq" class="cta-button">Complete Interest Form</a>
+                <p style="margin-top: 30px;">Your partnership makes a real difference in our students' lives!</p>
+            </div>
+        </section>
+
+        <!-- Appendix Section -->
+        <section id="appendix" class="section" style="background-color: #f8f9fa;">
+            <h2 style="text-align: center; color: #1e3c72;">Appendix</h2>
+            <div class="info-card" style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <h3>Table of Contents</h3>
+                <ol style="font-size: 1.2em; line-height: 2; text-align: left; display: inline-block;">
+                    <li><a href="#pathways" style="color: #1e3c72; text-decoration: none; font-weight: 500;">Career Pathways</a></li>
+                    <li><a href="#appendix-agreement" style="color: #1e3c72; text-decoration: none; font-weight: 500;">Work Study Agreement Template</a></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Engagement Opportunities -->
+        <section id="engagement" class="section">
+            <h2>Career Pathways</h2>
+            <p style="margin-bottom: 30px;">Arlington Public Schools offers Work-Based Learning opportunities across all 16 nationally recognized career clusters. Students explore these pathways through coursework and real-world experiences.</p>
+            
+            <div class="pathways-grid">
+                <div class="pathway-card" style="background: linear-gradient(135deg, #11998e, #38ef7d);">
+                    <h4>🌱 Agriculture, Food & Natural Resources</h4>
+                    <p>Environmental science, sustainable agriculture</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #ee9ca7, #ffdde1);">
+                    <h4>🏗️ Architecture & Construction</h4>
+                    <p>Design, planning, skilled trades</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">
+                    <h4>🎨 Arts, A/V Technology & Communications</h4>
+                    <p>Visual arts, digital media, journalism</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">
+                    <h4>💼 Business Management & Administration</h4>
+                    <p>Entrepreneurship, management, operations</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                    <h4>📚 Education & Training</h4>
+                    <p>Teaching, educational support services</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #30cfd0, #330867);">
+                    <h4>💰 Finance</h4>
+                    <p>Banking, investments, accounting</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #38f9d7, #43e97b);">
+                    <h4>🏛️ Government & Public Administration</h4>
+                    <p>Public management, policy, foreign service</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #ff6e7f, #bfe9ff);">
+                    <h4>🏥 Health Science</h4>
+                    <p>Medical careers, biotechnology</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #e0c3fc, #8ec5fc);">
+                    <h4>🏨 Hospitality & Tourism</h4>
+                    <p>Restaurant management, event planning</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                    <h4>👥 Human Services</h4>
+                    <p>Counseling, community support</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                    <h4>💻 Information Technology</h4>
+                    <p>Programming, cybersecurity, web development</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                    <h4>⚖️ Law, Public Safety & Security</h4>
+                    <p>Legal services, emergency services</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                    <h4>🏭 Manufacturing</h4>
+                    <p>Production, quality control, logistics</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #ff9a9e, #fecfef);">
+                    <h4>📈 Marketing</h4>
+                    <p>Sales, merchandising, research</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                    <h4>🔬 Science, Technology, Engineering & Mathematics</h4>
+                    <p>Research, engineering design</p>
+                </div>
+                <div class="pathway-card" style="background: linear-gradient(135deg, #fbc2eb, #a6c1ee);">
+                    <h4>🚚 Transportation, Distribution & Logistics</h4>
+                    <p>Operations, supply chain management</p>
+                </div>
+            </div>
+
+            <div class="info-card" style="margin-top: 40px;">
+                <h3>How Partners Can Support Multiple Pathways</h3>
+                <p>Many organizations can support students across several career clusters. For example:</p>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>• A hospital might offer experiences in Health Science, Business Management, and Information Technology</li>
+                    <li>• A hotel could provide opportunities in Hospitality, Marketing, and Finance</li>
+                    <li>• A construction company might support Architecture, Manufacturing, and STEM pathways</li>
+                </ul>
+                <p style="margin-top: 15px;">We'll work with you to identify which pathways align best with your organization's work and capacity.</p>
+            </div>
+        </section>
+
+        <!-- Work Study Agreement Template -->
+        <section id="appendix-agreement" class="section" style="background-color: #f5f5f5;">
+            <h2>Work Study Agreement Template</h2>
+            
+            <div class="info-card" style="max-width: 900px; margin: 0 auto;">
+                <h3 style="text-align: center; color: #1e3c72; margin-bottom: 30px;">Work Study Program Agreement</h3>
+                
+                <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+                    <p style="font-style: italic;">This Work Study Program Agreement is made between the Arlington County School Board, operating as Arlington Public Schools ("APS" or "School"), and the Organization/Agency ("Site"), and provides for APS students' professional growth and development through various field placement experiences.</p>
+                </div>
+
+                <h4 style="color: #1e3c72; margin-top: 30px;">STUDENT OBLIGATIONS</h4>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+                    <tr style="background: #f5f5f5;">
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold; width: 25%;">Duration</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Participate in the Program on-site with the Organization and attend scheduled meetings</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Transportation</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Be responsible for and arrange transportation to and from the Site</td>
+                    </tr>
+                    <tr style="background: #f5f5f5;">
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Reporting Hours</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Follow the School's procedure for recording hours and regularly report them to the School Coordinator</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Work Habits</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Demonstrate good attendance, accuracy, orderliness, promptness, maturity, appropriate dress, proper business etiquette, and professionalism</td>
+                    </tr>
+                    <tr style="background: #f5f5f5;">
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Academic</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Maintain a daily analytical log of program activities reflecting on observations and documenting knowledge, skills, and abilities acquired</td>
+                    </tr>
+                </table>
+
+                <h4 style="color: #1e3c72;">ORGANIZATION/SITE OBLIGATIONS</h4>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+                    <tr style="background: #f5f5f5;">
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold; width: 25%;">Work Plan</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Work with the School Coordinator to prepare an individualized work plan</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Supervision</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Designate a Site Supervisor who shall provide ongoing supervision for the Student</td>
+                    </tr>
+                    <tr style="background: #f5f5f5;">
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Insurance</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Virginia law requires Site to include students for workers' compensation coverage. Site is responsible for maintaining appropriate insurance</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Compliance</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Comply with all applicable laws including Fair Labor Standards Act, FERPA, and Virginia background check requirements</td>
+                    </tr>
+                    <tr style="background: #f5f5f5;">
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Assessment</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Make time available at the end of each term to evaluate the Student</td>
+                    </tr>
+                </table>
+
+                <h4 style="color: #1e3c72;">PARENT/LEGAL GUARDIAN OBLIGATIONS</h4>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="margin-bottom: 10px;">✓ <strong>Authorization:</strong> Consent to Student's participation and assume risk for any injury</li>
+                    <li style="margin-bottom: 10px;">✓ <strong>Work Habits:</strong> Reinforce the need for good attendance and work habits</li>
+                    <li style="margin-bottom: 10px;">✓ <strong>Transportation:</strong> Ensure Student has transportation to and from the site</li>
+                    <li>✓ <strong>Communication:</strong> Maintain contact with School Coordinator about concerns</li>
+                </ul>
+
+                <h4 style="color: #1e3c72; margin-top: 30px;">SCHOOL COORDINATOR OBLIGATIONS</h4>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="margin-bottom: 10px;">✓ Monitor Student's academic progress</li>
+                    <li style="margin-bottom: 10px;">✓ Coordinate and monitor Student on day-to-day basis</li>
+                    <li style="margin-bottom: 10px;">✓ Make regular contact with Site Supervisor</li>
+                    <li>✓ Maintain and submit placement logs</li>
+                </ul>
+
+                <div style="background: #fff3e0; padding: 20px; border-radius: 10px; margin-top: 30px;">
+                    <h4 style="color: #e65100; margin-top: 0;">Key Legal Provisions</h4>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 10px;">📜 <strong>Non-Discrimination:</strong> Compliance with all civil rights laws and regulations</li>
+                        <li style="margin-bottom: 10px;">⚖️ <strong>Governing Law:</strong> Agreement governed by Virginia law</li>
+                        <li style="margin-bottom: 10px;">📅 <strong>Term:</strong> One semester/term with 30-day termination notice</li>
+                        <li>✍️ <strong>Signatures Required:</strong> Student, Parent/Guardian, Site Supervisor, and School Coordinator</li>
+                    </ul>
+                </div>
+
+                <p style="text-align: center; margin-top: 30px; font-style: italic; color: #666;">
+                    For the complete legal Work Study Agreement document, please contact the Work-Based Learning Coordinator
+                </p>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
